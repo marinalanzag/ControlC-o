@@ -1,65 +1,116 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { LayoutDashboard, Syringe, ClipboardList, ArrowRight } from 'lucide-react'
 
 export default function Home() {
+  const features = [
+    {
+      icon: LayoutDashboard,
+      title: 'Dashboard Inteligente',
+      description: 'Visualize vacinações urgentes e vencimentos em tempo real',
+      color: 'from-blue-500 to-blue-600',
+      href: '/dashboard',
+    },
+    {
+      icon: Syringe,
+      title: 'Registro Rápido',
+      description: 'Cadastre medicamentos e vacinações de forma simples e eficiente',
+      color: 'from-purple-500 to-purple-600',
+      href: '/vacinacoes',
+    },
+    {
+      icon: ClipboardList,
+      title: 'Gestão Completa',
+      description: 'Gerencie vendedores, medicamentos e vacinas em um só lugar',
+      color: 'from-pink-500 to-pink-600',
+      href: '/cadastros',
+    },
+  ]
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+      {/* Hero Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="text-center mb-16">
+          <div className="inline-block mb-6">
+            <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 p-6 rounded-3xl shadow-2xl animate-pulse">
+              <span className="text-7xl">💊</span>
+            </div>
+          </div>
+          <h1 className="text-6xl font-bold mb-6">
+            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              MedControl
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-2xl text-gray-600 mb-4">
+            Sistema completo de gestão de medicamentos e vacinas para pets
+          </p>
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+            Controle vacinações, gerencie reforços e mantenha seus clientes sempre informados
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Features Grid */}
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
+          {features.map((feature, index) => {
+            const Icon = feature.icon
+            return (
+              <Link
+                key={index}
+                href={feature.href}
+                className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all p-8 border-2 border-transparent hover:border-purple-200 transform hover:-translate-y-2"
+              >
+                <div className={`bg-gradient-to-r ${feature.color} w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg`}>
+                  <Icon className="text-white" size={32} />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 mb-4">{feature.description}</p>
+                <div className="flex items-center text-purple-600 font-semibold group-hover:gap-2 transition-all">
+                  Acessar
+                  <ArrowRight size={20} className="ml-1 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            )
+          })}
         </div>
-      </main>
-    </div>
-  );
+
+        {/* Stats Section */}
+        <div className="bg-white rounded-2xl shadow-2xl p-12">
+          <h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Por que usar o MedControl?
+          </h2>
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="text-5xl font-bold text-blue-600 mb-2">🎯</div>
+              <div className="text-gray-600">Alertas automáticos de vencimento</div>
+            </div>
+            <div className="text-center">
+              <div className="text-5xl font-bold text-purple-600 mb-2">📱</div>
+              <div className="text-gray-600">Integração com WhatsApp</div>
+            </div>
+            <div className="text-center">
+              <div className="text-5xl font-bold text-pink-600 mb-2">📊</div>
+              <div className="text-gray-600">Dashboard em tempo real</div>
+            </div>
+            <div className="text-center">
+              <div className="text-5xl font-bold text-indigo-600 mb-2">⚡</div>
+              <div className="text-gray-600">Registro rápido e fácil</div>
+            </div>
+          </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center mt-16">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all"
+          >
+            Começar Agora
+            <ArrowRight size={24} />
+          </Link>
+        </div>
+      </div>
+    </main>
+  )
 }
