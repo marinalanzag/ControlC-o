@@ -4,14 +4,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, Syringe, ClipboardList, Home } from 'lucide-react'
+import { LayoutDashboard, Syringe, ClipboardList, Home, UserX } from 'lucide-react'
 
 export default function Navbar() {
   const pathname = usePathname()
 
   const navItems = [
-    { href: '/', label: 'Início', icon: Home },
+    { href: '/', label: 'Inicio', icon: Home },
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/nao-alcancados', label: 'Nao Alcancados', icon: UserX },
     { href: '/vacinacoes', label: 'Registrar', icon: Syringe },
     { href: '/cadastros', label: 'Cadastros', icon: ClipboardList },
   ]

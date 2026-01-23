@@ -25,6 +25,7 @@ interface VacinacaoUrgente {
 }
 
 const EMPRESA_ID = 'd9e9598d-deec-4dc9-a202-32312ea75e47'
+const DIAS_LIMITE_NAO_ALCANCADO = 15
 
 export default function DashboardPage() {
   const [vacinacoes, setVacinacoes] = useState<VacinacaoUrgente[]>([])
@@ -51,7 +52,13 @@ export default function DashboardPage() {
         return
       }
 
-      setVacinacoes(data || [])
+      // Filtrar clientes que estao vencidos ha mais de 15 dias (vao para pagina de nao alcancados)
+      const vacinacoesFiltradas = (data || []).filter((v: VacinacaoUrgente) => {
+        // Se venceu ha mais de DIAS_LIMITE_NAO_ALCANCADO dias, nao mostra no dashboard
+        return v.dias_para_vencer >= -DIAS_LIMITE_NAO_ALCANCADO
+      })
+
+      setVacinacoes(vacinacoesFiltradas)
     } catch (err) {
       console.error('Erro:', err)
       setError('Erro ao conectar com Supabase')
